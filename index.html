@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do Web App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    .container {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    li {
+      list-style: none;
+      margin: 10px 0;
+      padding: 8px;
+      background: #eee;
+      border-radius: 5px;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>To-Do Web App</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <input type="datetime-local" id="taskTime">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+  function addTask() {
+    let taskText = document.getElementById("taskInput").value;
+    let taskTime = document.getElementById("taskTime").value;
+
+    if (taskText === "") return;
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+      <span onclick="toggleComplete(this)">
+        ${taskText} <br><small>${taskTime}</small>
+      </span>
+      <button onclick="editTask(this)">Edit</button>
+      <button onclick="deleteTask(this)">Delete</button>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+
+    document.getElementById("taskInput").value = "";
+    document.getElementById("taskTime").value = "";
+  }
+
+  function deleteTask(btn) {
+    btn.parentElement.remove();
+  }
+
+  function toggleComplete(span) {
+    span.classList.toggle("completed");
+  }
+
+  function editTask(btn) {
+    let li = btn.parentElement;
+    let text = prompt("Edit your task:");
+    if (text !== null) {
+      li.querySelector("span").innerHTML = text;
+    }
+  }
+</script>
+
+</body>
+</html>
